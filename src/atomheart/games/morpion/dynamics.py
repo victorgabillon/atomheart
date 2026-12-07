@@ -416,6 +416,26 @@ class MorpionDynamics(valanga.Dynamics[MorpionState]):
         action: valanga.BranchKey,
     ) -> valanga.Transition[MorpionState]:
         """Apply a legal move and return transition metadata."""
+        next_state = self.next_state(state, action)
+        is_over = not any(self._enumerate_raw_actions(next_state, stop_after_one=True))
+        return valanga.Transition(
+            next_state=next_state,
+            modifications=None,
+            is_over=is_over,
+            over_event=None,
+            info={"action": self.action_name(state, action)},
+        )
+
+    def next_state(
+        self,
+        state: MorpionState,
+        action: valanga.BranchKey,
+    ) -> MorpionState:
+        """Validate and apply a move without inspecting the child's successors.
+
+        Checkpoint replay needs the resulting position, not transition metadata.
+        Call :meth:`step` when terminality or the action name is required.
+        """
         dir_index, x0, y0, missing_i = self._as_action(action)
         pts5 = _line_points(x0, y0, DIRECTIONS[dir_index])
 
@@ -445,22 +465,13 @@ class MorpionDynamics(valanga.Dynamics[MorpionState]):
         next_played_moves = set(state.played_moves)
         next_played_moves.add(action_to_played_move(action))
 
-        next_state = MorpionState(
+        return MorpionState(
             points=frozenset(new_points),
             used_unit_segments=frozenset(new_segs),
             dir_usage=_apply_dir_usage(state, dir_index, pts5),
             played_moves=frozenset(next_played_moves),
             moves=state.moves + 1,
             variant=state.variant,
-        )
-
-        is_over = not any(self._enumerate_raw_actions(next_state, stop_after_one=True))
-        return valanga.Transition(
-            next_state=next_state,
-            modifications=None,
-            is_over=is_over,
-            over_event=None,
-            info={"action": self.action_name(state, action)},
         )
 
     def action_name(self, state: MorpionState, action: valanga.BranchKey) -> str:

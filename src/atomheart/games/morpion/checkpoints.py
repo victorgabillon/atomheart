@@ -188,11 +188,6 @@ class MorpionCheckpointTypeError(TypeError):
         """Return the compact variant-code type error."""
         return cls("Morpion compact anchor payload variant code must be an integer.")
 
-    @classmethod
-    def transition_must_expose_next_state(cls) -> MorpionCheckpointTypeError:
-        """Return the transition-shape error."""
-        return cls("Morpion dynamics transition must expose a MorpionState next_state.")
-
 
 _DYNAMICS = MorpionDynamics()
 
@@ -212,14 +207,6 @@ def _encoded_coordinate(value: int, *, move: Move) -> int:
 def _decoded_coordinate(value: int) -> int:
     """Return one signed coordinate from a compact move-code lane."""
     return value - _MOVE_CODE_COORD_BIAS
-
-
-def _transition_next_state(transition: object) -> MorpionState:
-    """Return the typed Morpion successor state from one dynamics transition."""
-    next_state = getattr(transition, "next_state", None)
-    if not isinstance(next_state, MorpionState):
-        raise MorpionCheckpointTypeError.transition_must_expose_next_state()
-    return next_state
 
 
 def _move_points(move: Move) -> tuple[Point, Point, Point, Point, Point]:
@@ -298,8 +285,7 @@ def _apply_move(state: MorpionState, move: Move, *, index: int) -> MorpionState:
     """Apply one serialized move to ``state`` and return the concrete child."""
     try:
         action = played_move_to_action(state, move)
-        transition_object = cast("object", _DYNAMICS.step(state, action))
-        return _transition_next_state(transition_object)
+        return _DYNAMICS.next_state(state, action)
     except ValueError as exc:
         raise MorpionCheckpointError.illegal_move(index, move) from exc
 
