@@ -549,7 +549,7 @@ class BoardChi(IBoard):
         if not castling:
             was_promoted = bool(self.chess_board.promoted & to_bb)
             self.chess_board._set_piece_at(
-                move.to_square, piece_type, self.chess_board.turn, promoted
+                move.to_square, piece_type, self.chess_board.turn, promoted=promoted
             )
 
             if captured_piece_type:
