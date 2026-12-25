@@ -14,22 +14,22 @@ classifiers = ["Programming Language :: Python :: 3", "Programming Language :: P
 dependencies = [
     "rich>=15.0.0",
     "valanga==0.3.0",
-    "PyYAML>=6.0.3",
+    "PyYAML>=6.0.5",
 ]
 
 [project.optional-dependencies]
 chess = [
-    "chess>=1.11.2",
+    "chess>=2.0.0",
 ]
 
 # Adds the optional Rust-backed chess board implementation on top of ``chess``.
 chess-rust = [
-    "chess>=1.11.2",
+    "chess>=2.0.0",
     "shakmaty_python_binding>=0.1.5",
 ]
 
 all = [
-    "chess>=1.11.2",
+    "chess>=2.0.0",
     "shakmaty_python_binding>=0.1.5",
 ]
 
@@ -210,9 +210,9 @@ deps = [
   # runtime deps (match [project].dependencies)
   "rich>=15.0.0",
   "valanga==0.3.0",
-  "chess>=1.11.2",
+  "chess>=2.0.0",
   "shakmaty_python_binding>=0.1.5",
-  "PyYAML>=6.0.3",
+  "PyYAML>=6.0.5",
 
   # tool deps
   "ruff==0.17.3",
@@ -233,9 +233,9 @@ deps = [
   # runtime deps
   "rich>=15.0.0",
   "valanga==0.3.0",
-  "chess>=1.11.2",
+  "chess>=2.0.0",
   "shakmaty_python_binding>=0.1.5",
-  "PyYAML>=6.0.3",
+  "PyYAML>=6.0.5",
 
   # tool deps
   "mypy==2.4.0",
