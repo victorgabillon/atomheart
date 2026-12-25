@@ -35,34 +35,34 @@ all = [
 
 test = [
     # Testing dependencies
-    "pytest==9.1.1",
-    "coverage==7.17.0",
+    "pytest==9.2.0",
+    "coverage==7.18.0",
     "pytest-cov==7.1.0"
 ]
 
 lint = [
-  "ruff==0.17.3",
-  "pylint==4.1.3",
+  "ruff==0.17.8",
+  "pylint==4.2.1",
 ]
 
 typecheck = [
-  "mypy==2.4.0",
+  "mypy==2.5.0",
   "pyright[nodejs]==1.1.414",
-  "types-PyYAML==6.0.12.20260906",
+  "types-PyYAML==6.0.12.20261220",
 ]
 
 dev = [
     # Development dependencies (includes test)
-    "tox==4.67.2",
-    "types-PyYAML==6.0.12.20260906",
+    "tox==4.71.1",
+    "types-PyYAML==6.0.12.20261220",
 
     # Linting & formatting
-    "ruff==0.17.3",
-    "pylint==4.1.3",
-    "black==26.10.1",
+    "ruff==0.17.8",
+    "pylint==4.2.1",
+    "black==26.12.0",
 
     # Type checking
-    "mypy==2.4.0",
+    "mypy==2.5.0",
     "pyright[nodejs]==1.1.414",
 
     # Building & publishing
@@ -71,8 +71,8 @@ dev = [
 
     # Documentation
     "sphinx==9.2.0",
-    "sphinx-rtd-theme==3.1.0",
-    "sphinx-autodoc-typehints==3.17.3",
+    "sphinx-rtd-theme==3.1.1",
+    "sphinx-autodoc-typehints==3.17.13",
 
     # Pre-commit hooks
     "pre-commit==4.7.0"
@@ -185,8 +185,12 @@ reportPrivateImportUsage = false
 
 #################### TOX  ###################
 
+# CI reads this pin and the project extras through scripts/ci_pins.py.
+[dependency-groups]
+ci-bootstrap = ["pip==26.2.2"]
+
 [tool.tox]
-min_version = "4.67.2"
+min_version = "4.71.1"
 env_list = ["py314", "lint", "typecheck", "build"]
 isolated_build = true
 
@@ -213,10 +217,7 @@ deps = [
   "chess>=1.11.2",
   "shakmaty_python_binding>=0.1.5",
   "PyYAML>=6.0.3",
-
-  # tool deps
-  "ruff==0.17.3",
-  "pylint==4.1.3",
+  { replace = "ref", of = ["project", "optional-dependencies", "lint"], extend = true },
 ]
 set_env = { PYTHONPATH = "{toxinidir}/src" }
 commands = [
@@ -236,11 +237,7 @@ deps = [
   "chess>=1.11.2",
   "shakmaty_python_binding>=0.1.5",
   "PyYAML>=6.0.3",
-
-  # tool deps
-  "mypy==2.4.0",
-  "pyright[nodejs]==1.1.414",
-  "types-PyYAML==6.0.12.20260906",
+  { replace = "ref", of = ["project", "optional-dependencies", "typecheck"], extend = true },
 ]
 set_env = { MYPYPATH = "{toxinidir}/src" }
 commands = [
