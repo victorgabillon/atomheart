@@ -220,8 +220,8 @@ deps = [
 ]
 set_env = { PYTHONPATH = "{toxinidir}/src" }
 commands = [
-  ["python", "-m", "ruff", "check", "src"],
-  ["python", "-m", "ruff", "format", "--check", "src", "tests"],
+  ["python", "-m", "ruff", "check", "--no-fix", "."],
+  ["python", "-m", "ruff", "format", "--check", "."],
   ["python", "-m", "pylint", "src/atomheart"],
 ]
 
