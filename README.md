@@ -1,5 +1,7 @@
 # atomheart
 
+[Documentation](index.rst) · [Build and contribute](docs/README.md)
+
 Game environments and Valanga adapters for Morpion Solitaire, chess and small
 reference games (Nim, integer reduction and checkers). The base installation
 supports Morpion. Chess backends are optional.
