@@ -24,7 +24,7 @@ class CrowningContinuationScenarioError(AssertionError):
     """Raised when the crowning continuation fixture cannot be constructed."""
 
     @classmethod
-    def default(cls) -> "CrowningContinuationScenarioError":
+    def default(cls) -> CrowningContinuationScenarioError:
         """Build the default fixture-construction failure."""
         return cls("Could not construct crowning-continuation scenario.")
 

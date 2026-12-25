@@ -6,6 +6,7 @@ from dataclasses import fields
 from typing import get_type_hints
 
 import pytest
+from valanga import Color
 
 from atomheart import (
     CheckersDynamics,
@@ -24,7 +25,6 @@ from atomheart.games._branch_key_gen import TupleBranchKeyGen
 from atomheart.games.morpion import initial_state
 from atomheart.games.morpion.canonical import canonical_move_set_tag
 from atomheart.games.morpion.state import Move
-from valanga import Color
 
 
 @pytest.mark.parametrize(
