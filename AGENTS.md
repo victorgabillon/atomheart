@@ -34,3 +34,13 @@ dependencies. Prefer a clean contract over speculative compatibility; justify
 any bridge with a named consumer and tested need. Report the exact revision,
 backend and checks exercised, distinguishing source tests from installed-package
 validation and end-to-end search measurements.
+
+## Dependency maintenance
+
+[Dependabot](.github/dependabot.yml) proposes monthly grouped updates; security
+fixes follow repository settings independently. Review scientific and internal
+library changes explicitly; never update frozen consumers or automerge them.
+Keep Ruff revisions in pre-commit, project extras and Tox aligned. Dependabot
+updates supported manifests, not embedded Tox dependencies or shell install pins
+in workflows; reconcile those in the same reviewed candidate. Whole-repository
+Ruff checks in Tox and pre-commit must remain non-mutating.
