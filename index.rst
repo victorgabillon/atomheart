@@ -29,3 +29,4 @@ A documentation build is not scientific runtime qualification.
 
    docs/native_rust
    specs/integer-reduction-v1
+   specs/nim-v1

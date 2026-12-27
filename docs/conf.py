@@ -26,6 +26,7 @@ source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
 include_patterns = [
     "docs/native_rust.md",
     "specs/integer-reduction-v1.md",
+    "specs/nim-v1.md",
     "index.rst",
     "docs/getting_started.md",
     "docs/concepts.md",
