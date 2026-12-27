@@ -157,3 +157,6 @@ The `rust/` crate is an unpublished native 0.1.0 implementation requiring Rust
 1.99+, independent of Python and neural libraries. Python packaging is unchanged.
 See [native Rust setup and supported scope](docs/native_rust.md) for sibling-checkout
 build instructions, focused checks and the shared behavioral specification.
+It now includes immutable Morpion 5T/5D, rooted symmetry witnesses and incremental
+legal actions alongside integer reduction and Nim. See the
+[Morpion contract and independent conformance counts](specs/morpion-v1.md).

@@ -2,3 +2,5 @@
 pub mod integer_reduction;
 
 pub mod nim;
+
+pub mod morpion;
