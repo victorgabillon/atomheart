@@ -2,6 +2,20 @@
   "schema": "morpion-r3-v1",
   "action_format": ["direction", "x0", "y0", "missing_index"],
   "center": ["-1/2", "-1/2"],
+  "canonical_representative_graph_layers": {
+    "5T": [
+      {"depth": 0, "nodes": 1, "edges": 0},
+      {"depth": 1, "nodes": 5, "edges": 4},
+      {"depth": 2, "nodes": 61, "edges": 98},
+      {"depth": 3, "nodes": 489, "edges": 1317}
+    ],
+    "5D": [
+      {"depth": 0, "nodes": 1, "edges": 0},
+      {"depth": 1, "nodes": 5, "edges": 4},
+      {"depth": 2, "nodes": 60, "edges": 97},
+      {"depth": 3, "nodes": 464, "edges": 1268}
+    ]
+  },
   "counts": {
     "5T": {
       "points": 36,

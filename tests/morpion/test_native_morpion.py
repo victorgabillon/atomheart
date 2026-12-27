@@ -46,6 +46,38 @@ def _assert_same(reference: oracle.State, actual: MorpionState) -> None:
 
 
 @pytest.mark.parametrize("variant", ["5T", "5D"])
+def test_native_morpion_canonical_representative_graph_layers(variant: str) -> None:
+    """Expand each rooted state once, preserving distinct representative edges."""
+    expected = _fixture()["canonical_representative_graph_layers"][variant]
+    dynamics = MorpionDynamics()
+    reference = oracle.initial(variant)
+    actual = initial_state(Variant(variant))
+    frontier = {oracle.canonical_lines(reference): (reference, actual)}
+    seen = set(frontier)
+    edges = 0
+    layers = [{"depth": 0, "nodes": len(seen), "edges": edges}]
+    for depth in range(1, len(expected)):
+        following: dict[tuple[oracle.Line, ...], tuple[oracle.State, MorpionState]] = {}
+        for reference, actual in frontier.values():
+            _assert_same(reference, actual)
+            assert oracle.actions(reference) == dynamics.all_legal_actions(actual)
+            representatives = tuple(orbit[0] for orbit in oracle.orbits(reference))
+            assert representatives == dynamics.unique_legal_actions(actual)
+            for action in representatives:
+                reference_child = oracle.step(reference, action)
+                actual_child = dynamics.next_state(actual, action)
+                _assert_same(reference_child, actual_child)
+                identity = oracle.canonical_lines(reference_child)
+                edges += 1
+                if identity not in seen:
+                    seen.add(identity)
+                    following[identity] = (reference_child, actual_child)
+        frontier = following
+        layers.append({"depth": depth, "nodes": len(seen), "edges": edges})
+    assert layers == expected
+
+
+@pytest.mark.parametrize("variant", ["5T", "5D"])
 def test_native_morpion_two_ply_counts(variant: str) -> None:
     """Independently verify all owner enumeration counts and ordered raw actions."""
     fixture = _fixture()

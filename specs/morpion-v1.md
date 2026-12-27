@@ -89,6 +89,22 @@ Initial orbit sizes are 4, 8, 8, 8. The shared fixture includes a same-dot,
 different-line witness, all eight additional 5T two-move sequences, and four
 16-move interior paths with complete final inventories and inventory changes.
 
+The fixture also records cumulative graph layers from the standard cross using
+rooted D4 identities and one least numeric action per stabilizer orbit. At depth
+`d`, nodes include all states through `d` and edges include each representative
+action from every distinct parent below `d`, including distinct actions reaching
+the same child. Parents at depth `d` remain unexpanded.
+
+| Complete depth | 5T nodes / edges | 5D nodes / edges |
+|---|---:|---:|
+| 0 | 1 / 0 | 1 / 0 |
+| 1 | 5 / 4 | 5 / 4 |
+| 2 | 61 / 98 | 60 / 97 |
+| 3 | 489 / 1317 | 464 / 1268 |
+
+Python dynamics and the independent oracle check every transition in these layers;
+native `State` separately checks the same fixture with canonical successor geometry.
+
 The Python test oracle uses direct whole-line intersections and occupied-point
 anchors, importing no production rules. Rust's slow `reference_actions` scans
 the bounding rectangle and tests direct intersections, independently of cached

@@ -1,5 +1,40 @@
 use atomheart::morpion::{Action, Line, State, Variant};
 use serde_json::Value;
+use std::collections::{BTreeMap, BTreeSet};
+
+#[test]
+fn canonical_representative_graph_layers() {
+    let fixture: Value =
+        serde_json::from_str(include_str!("../../specs/fixtures/morpion-v1.json")).unwrap();
+    for (name, variant) in [("5T", Variant::Touching5T), ("5D", Variant::Disjoint5D)] {
+        let initial = State::initial(variant).canonicalize().state;
+        let mut frontier = BTreeMap::from([(initial.identity(), initial)]);
+        let mut seen: BTreeSet<_> = frontier.keys().cloned().collect();
+        let mut edges = 0_u64;
+        let expected = fixture["canonical_representative_graph_layers"][name]
+            .as_array()
+            .unwrap();
+        for (depth, layer) in expected.iter().enumerate() {
+            if depth > 0 {
+                let mut following = BTreeMap::new();
+                for state in frontier.values() {
+                    assert_eq!(state.legal_actions(), state.reference_actions());
+                    for action in state.representatives() {
+                        let child = state.play(action).unwrap().canonicalize().state;
+                        edges += 1;
+                        if seen.insert(child.identity()) {
+                            following.insert(child.identity(), child);
+                        }
+                    }
+                }
+                frontier = following;
+            }
+            assert_eq!(layer["depth"].as_u64().unwrap(), depth as u64);
+            assert_eq!(layer["nodes"].as_u64().unwrap(), seen.len() as u64);
+            assert_eq!(layer["edges"].as_u64().unwrap(), edges);
+        }
+    }
+}
 
 fn actions(value: &Value) -> Vec<Action> {
     value
