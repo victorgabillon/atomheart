@@ -1,0 +1,11 @@
+{
+  "profile": "integer-reduction-v1",
+  "domain": "1..=u64::MAX (Python supports larger integers separately)",
+  "cases": [
+    {"state": "1", "terminal": true, "transitions": []},
+    {"state": "2", "terminal": false, "transitions": [["dec1", "1"], ["half", "1"]]},
+    {"state": "3", "terminal": false, "transitions": [["dec1", "2"]]},
+    {"state": "4", "terminal": false, "transitions": [["dec1", "3"], ["half", "2"]]},
+    {"state": "18446744073709551615", "terminal": false, "transitions": [["dec1", "18446744073709551614"]]}
+  ]
+}
