@@ -150,3 +150,10 @@ Tests, lint and type checking use the published Valanga version specified in
 [pyproject.toml](https://github.com/victorgabillon/atomheart/blob/main/pyproject.toml). The complete chess suite exercises the
 compiled binding. Check wheel availability for the selected Python version,
 platform and binding release before planning a source build.
+
+## Independent native Rust
+
+The `rust/` crate is an unpublished native 0.1.0 implementation requiring Rust
+1.99+, independent of Python and neural libraries. Python packaging is unchanged.
+See [native Rust setup and supported scope](docs/native_rust.md) for sibling-checkout
+build instructions, focused checks and the shared behavioral specification.

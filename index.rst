@@ -21,3 +21,11 @@ A documentation build is not scientific runtime qualification.
    docs/ecosystem
    docs/README
    docs/history
+
+
+.. toctree::
+   :caption: Native Rust
+   :maxdepth: 1
+
+   docs/native_rust
+   specs/integer-reduction-v1
