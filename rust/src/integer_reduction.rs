@@ -87,3 +87,27 @@ impl Game for IntegerReduction {
         })
     }
 }
+
+impl valanga::StateCodec for IntegerReduction {
+    type DecodeError = IllegalAction;
+    fn codec_id(&self) -> &'static str {
+        "atomheart/integer-reduction/u64/v1"
+    }
+    fn encode_state(&self, state: &State) -> Vec<u8> {
+        state.value().to_le_bytes().to_vec()
+    }
+    fn decode_state(&self, bytes: &[u8]) -> Result<State, IllegalAction> {
+        State::new(u64::from_le_bytes(
+            bytes.try_into().map_err(|_| IllegalAction)?,
+        ))
+    }
+    fn encode_identity(&self, key: &u64) -> Vec<u8> {
+        key.to_le_bytes().to_vec()
+    }
+    fn encode_action(&self, action: &Action) -> Vec<u8> {
+        vec![match action {
+            Action::Dec1 => 0,
+            Action::Half => 1,
+        }]
+    }
+}
