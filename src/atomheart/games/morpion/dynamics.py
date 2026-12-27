@@ -354,9 +354,52 @@ def _missing_index_for_candidate(
     return missing
 
 
+def _candidate_action(
+    state: MorpionState, dir_index: int, x0: int, y0: int
+) -> Action | None:
+    """Check one five-point line when maintaining the derived inventory."""
+    pts5 = _line_points(x0, y0, DIRECTIONS[dir_index])
+    missing_i = _missing_index_for_candidate(state.points, pts5)
+    if missing_i is None:
+        return None
+    if any(seg in state.used_unit_segments for seg in _unit_segments_on_line(pts5)):
+        return None
+    if not _is_parallel_compat(state, dir_index, pts5):
+        return None
+    return (dir_index, x0, y0, missing_i)
+
+
+def _incremental_actions(
+    parent_actions: tuple[Action, ...], state: MorpionState, new_point: Point
+) -> tuple[Action, ...]:
+    """Keep valid parent actions and inspect the 20 lines through the new dot.
+
+    Adding a point or drawing a line may invalidate existing actions. A newly
+    legal action, however, must use the added point: all other occupancy and
+    sharing constraints can only become stricter. No bounding-box scan is needed.
+    """
+    actions = {
+        action
+        for action in parent_actions
+        if _candidate_action(state, *action[:3]) == action
+    }
+    x, y = new_point
+    for dir_index, (dx, dy) in enumerate(DIRECTIONS):
+        for offset in range(5):
+            action = _candidate_action(
+                state, dir_index, x - offset * dx, y - offset * dy
+            )
+            if action is not None:
+                actions.add(action)
+    return tuple(sorted(actions))
+
+
 @dataclass(slots=True)
 class MorpionDynamics(valanga.Dynamics[MorpionState]):
     """Rule engine for Morpion transitions."""
+
+    # State and dynamics co-own this private, non-serialized derived inventory.
+    # pylint: disable=protected-access
 
     def legal_actions(
         self,
@@ -368,6 +411,14 @@ class MorpionDynamics(valanga.Dynamics[MorpionState]):
 
     def all_legal_actions(self, state: MorpionState) -> tuple[Action, ...]:
         """Return the full raw legal-action list for the provided state."""
+        actions = state._legal_actions  # pyright: ignore[reportPrivateUsage]
+        if actions is None:
+            actions = self.reference_legal_actions(state)
+            object.__setattr__(state, "_legal_actions", actions)
+        return actions
+
+    def reference_legal_actions(self, state: MorpionState) -> tuple[Action, ...]:
+        """Recompute raw actions by a full scan, independently of the inventory."""
         return tuple(sorted(self._enumerate_raw_actions(state)))
 
     def legal_action_orbits(
@@ -393,6 +444,9 @@ class MorpionDynamics(valanga.Dynamics[MorpionState]):
 
     def is_terminal_state(self, state: MorpionState) -> bool:
         """Return whether ``state`` has no legal successor."""
+        actions = state._legal_actions  # pyright: ignore[reportPrivateUsage]
+        if actions is not None:
+            return not actions
         return not any(self._enumerate_raw_actions(state, stop_after_one=True))
 
     def canonical_action_in_state(
@@ -417,7 +471,7 @@ class MorpionDynamics(valanga.Dynamics[MorpionState]):
     ) -> valanga.Transition[MorpionState]:
         """Apply a legal move and return transition metadata."""
         next_state = self.next_state(state, action)
-        is_over = not any(self._enumerate_raw_actions(next_state, stop_after_one=True))
+        is_over = self.is_terminal_state(next_state)
         return valanga.Transition(
             next_state=next_state,
             modifications=None,
@@ -431,10 +485,11 @@ class MorpionDynamics(valanga.Dynamics[MorpionState]):
         state: MorpionState,
         action: valanga.BranchKey,
     ) -> MorpionState:
-        """Validate and apply a move without inspecting the child's successors.
+        """Validate and apply a move, maintaining an already materialized inventory.
 
-        Checkpoint replay needs the resulting position, not transition metadata.
-        Call :meth:`step` when terminality or the action name is required.
+        When the parent has no inventory, replay remains geometry-only and does
+        not enumerate successors. Otherwise, derive the child's legal inventory
+        incrementally. Call :meth:`step` for terminality and action-name metadata.
         """
         dir_index, x0, y0, missing_i = self._as_action(action)
         pts5 = _line_points(x0, y0, DIRECTIONS[dir_index])
@@ -465,7 +520,7 @@ class MorpionDynamics(valanga.Dynamics[MorpionState]):
         next_played_moves = set(state.played_moves)
         next_played_moves.add(action_to_played_move(action))
 
-        return MorpionState(
+        next_state = MorpionState(
             points=frozenset(new_points),
             used_unit_segments=frozenset(new_segs),
             dir_usage=_apply_dir_usage(state, dir_index, pts5),
@@ -473,6 +528,14 @@ class MorpionDynamics(valanga.Dynamics[MorpionState]):
             moves=state.moves + 1,
             variant=state.variant,
         )
+        parent_actions = state._legal_actions  # pyright: ignore[reportPrivateUsage]
+        if parent_actions is not None:
+            object.__setattr__(
+                next_state,
+                "_legal_actions",
+                _incremental_actions(parent_actions, next_state, new_point),
+            )
+        return next_state
 
     def action_name(self, state: MorpionState, action: valanga.BranchKey) -> str:
         """Convert an action key to a deterministic text representation."""

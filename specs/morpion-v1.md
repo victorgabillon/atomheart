@@ -110,6 +110,8 @@ anchors, importing no production rules. Rust's slow `reference_actions` scans
 the bounding rectangle and tests direct intersections, independently of cached
 usage and actions. Extremely sparse geometry uses complete occupied-point anchors
 when the rectangle exceeds one million cells. Both oracles remain available.
+Python additionally retains `MorpionDynamics.reference_legal_actions`, the
+original bounding-box generator independent of its derived action inventory.
 
 The optimized transition rechecks retained actions for invalidation, then tests
 the 20 candidate lines through the new point for creation. A legal action newly
@@ -118,6 +120,15 @@ create legality elsewhere. Sorting/deduplication preserves raw ordering. This
 removes ordinary whole-board scans, but still clones state collections and
 rechecks the complete previous legal inventory. It is not a fully local reverse
 incidence index or a reversible push/pop implementation.
+
+Python materializes its inventory lazily on the first `all_legal_actions` query.
+Successors derive it only when their parent already has an inventory, so
+checkpoint replay through `next_state` need not generate actions. Unchanged
+action tuples are shared; a materialized state retains one ordered tuple of
+action references and no additional representative/orbit cache. Derived actions
+are excluded from identity, equality, repr and serialized state. Handcrafted
+states, dataclass replacements, pickle restoration and domain checkpoint replay
+can regenerate the inventory without changing the historical formats.
 
 ## Recovery and support boundary
 
@@ -135,7 +146,7 @@ provenance; the Python fixture separately checks existing checkpoint replay.
 | 5T/5D rules, standard cross, immutable raw transitions | Supported | Supported |
 | Rooted D4, stabilizers and numeric representatives | Supported | Supported, explicit modes |
 | Exact geometry, action-frame witnesses | Existing geometry/transform APIs | Typed geometry and transition witness |
-| Legal-action inventory | Full generation | Incremental plus retained slow reference |
+| Legal-action inventory | Lazy incremental plus retained slow reference | Incremental plus retained slow reference |
 | Unbounded coordinates | Python integers | i32 profile |
 | Historical Python checkpoint replay | Supported | No importer; independent native codec |
 | Reversible push/pop, Chess, Checkers | Game-specific Python facilities | Not part of this milestone |

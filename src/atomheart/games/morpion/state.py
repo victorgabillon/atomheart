@@ -1,6 +1,6 @@
 """State objects for Morpion Solitaire (5T / 5D)."""
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from enum import StrEnum
 
@@ -86,6 +86,39 @@ class MorpionState(valanga.State):
     played_moves: frozenset[Move] = field(default_factory=frozenset[Move])
     moves: int = 0
     variant: Variant = Variant.TOUCHING_5T
+    # Derived raw actions only: never part of identity, repr or checkpoint data.
+    # Tuples retained from the parent share their action objects with children.
+    _legal_actions: tuple[tuple[int, int, int, int], ...] | None = field(
+        default=None, init=False, repr=False, compare=False
+    )
+
+    def __getstate__(self) -> list[object]:
+        """Keep the original six-field pickle shape, excluding derived actions."""
+        return [
+            self.points,
+            self.used_unit_segments,
+            self.dir_usage,
+            self.played_moves,
+            self.moves,
+            self.variant,
+        ]
+
+    def __setstate__(self, values: Sequence[object]) -> None:
+        """Restore old and new pickles with an unmaterialized action inventory."""
+        for name, value in zip(
+            (
+                "points",
+                "used_unit_segments",
+                "dir_usage",
+                "played_moves",
+                "moves",
+                "variant",
+            ),
+            values,
+            strict=True,
+        ):
+            object.__setattr__(self, name, value)
+        object.__setattr__(self, "_legal_actions", None)
 
     @property
     def tag(self) -> int:
