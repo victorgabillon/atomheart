@@ -398,6 +398,9 @@ def _incremental_actions(
 class MorpionDynamics(valanga.Dynamics[MorpionState]):
     """Rule engine for Morpion transitions."""
 
+    # State and dynamics co-own this private, non-serialized derived inventory.
+    # pylint: disable=protected-access
+
     def legal_actions(
         self,
         state: MorpionState,
@@ -408,7 +411,7 @@ class MorpionDynamics(valanga.Dynamics[MorpionState]):
 
     def all_legal_actions(self, state: MorpionState) -> tuple[Action, ...]:
         """Return the full raw legal-action list for the provided state."""
-        actions = state._legal_actions
+        actions = state._legal_actions  # pyright: ignore[reportPrivateUsage]
         if actions is None:
             actions = self.reference_legal_actions(state)
             object.__setattr__(state, "_legal_actions", actions)
@@ -441,8 +444,9 @@ class MorpionDynamics(valanga.Dynamics[MorpionState]):
 
     def is_terminal_state(self, state: MorpionState) -> bool:
         """Return whether ``state`` has no legal successor."""
-        if state._legal_actions is not None:
-            return not state._legal_actions
+        actions = state._legal_actions  # pyright: ignore[reportPrivateUsage]
+        if actions is not None:
+            return not actions
         return not any(self._enumerate_raw_actions(state, stop_after_one=True))
 
     def canonical_action_in_state(
@@ -524,11 +528,12 @@ class MorpionDynamics(valanga.Dynamics[MorpionState]):
             moves=state.moves + 1,
             variant=state.variant,
         )
-        if state._legal_actions is not None:
+        parent_actions = state._legal_actions  # pyright: ignore[reportPrivateUsage]
+        if parent_actions is not None:
             object.__setattr__(
                 next_state,
                 "_legal_actions",
-                _incremental_actions(state._legal_actions, next_state, new_point),
+                _incremental_actions(parent_actions, next_state, new_point),
             )
         return next_state
 
