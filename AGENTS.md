@@ -4,6 +4,13 @@ Atomheart owns game rules, legal actions, transitions, state identities and
 Valanga adapters. Keep search priorities and training policy in the consumer.
 Start with the exact variant or backend reported by the caller.
 
+Keep rule variations as data when their semantics permit it; share implementations
+only after comparing legality, action order, canonical identity and replay. For
+example, [native Morpion](rust/src/morpion/mod.rs) selects 5T/5D through `Variant`,
+while [integer reduction](rust/src/integer_reduction.rs) owns its own transition
+rules. Compare the same legal sequence and a rejected input before extracting
+common behavior.
+
 - For Morpion, compare [dynamics](src/atomheart/games/morpion/dynamics.py),
   [canonicalization](src/atomheart/games/morpion/canonical.py) and
   [checkpoint replay](src/atomheart/games/morpion/checkpoints.py) on the same
@@ -15,7 +22,8 @@ Start with the exact variant or backend reported by the caller.
   [symmetry](tests/morpion/test_action_symmetry.py) and
   [checkpoint](tests/morpion/test_checkpoints.py) cases, including illegal input.
 - For chess changes, identify which backend actually ran. Test the compiled
-  implementation when claiming Rust parity. Keep the lightweight game imports
+  binding when claiming chess parity; it is separate from the independent native
+  game crate in `rust/`. Keep the lightweight game imports
   usable without optional chess packages. Check [package imports](tests/test_package_imports.py).
 - Keep the small reference games aligned with the same Valanga contracts.
   Atomheart supplies game behavior; search, model training and scientific
