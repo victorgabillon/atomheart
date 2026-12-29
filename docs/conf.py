@@ -29,6 +29,9 @@ include_patterns = [
     "specs/nim-v1.md",
     "specs/morpion-v1.md",
     "index.rst",
+    "docs/games.md",
+    "docs/morpion.md",
+    "docs/releases.md",
     "docs/getting_started.md",
     "docs/concepts.md",
     "docs/api.rst",
@@ -38,15 +41,43 @@ include_patterns = [
 ]
 exclude_patterns = ["**/_build/**", "**/.tox/**", "**/.venv/**"]
 myst_heading_anchors = 4
-html_theme = "sphinx_rtd_theme"
+html_theme = "furo"
+html_static_path = ["_static"]
+html_css_files = ["atomheart.css"]
+html_js_files = ["copy-code.js"]
+html_favicon = "_static/brand/Atomheart-avatar.png"
+pygments_style = "friendly"
+pygments_dark_style = "monokai"
 html_title = f"{project} {release}"
 html_show_copyright = False
-html_theme_options = {"navigation_depth": 3}
+html_theme_options = {
+    "light_logo": "brand/Atomheart-horizontal.svg",
+    "dark_logo": "brand/Atomheart-dark.svg",
+    "sidebar_hide_name": True,
+    "light_css_variables": {
+        "color-brand-primary": "#155340",
+        "color-brand-content": "#155340",
+        "color-background-primary": "#FFFDF8",
+        "color-background-secondary": "#F6F3E9",
+        "color-foreground-primary": "#173730",
+        "color-foreground-secondary": "#52655D",
+        "color-background-border": "#D8E0D7",
+    },
+    "dark_css_variables": {
+        "color-brand-primary": "#A4DBBD",
+        "color-brand-content": "#A4DBBD",
+        "color-background-primary": "#13251F",
+        "color-background-secondary": "#1C3029",
+        "color-foreground-primary": "#F8F6EF",
+        "color-foreground-secondary": "#C2D3C8",
+        "color-background-border": "#486257",
+    },
+}
 
 source_revision = (
     os.environ.get("READTHEDOCS_GIT_COMMIT_HASH")
     or os.environ.get("GITHUB_SHA")
-    or "4353957b094d4185253990e2e8c964682f4b09ee"
+    or "main"
 )
 extlinks = {
     "source": (
