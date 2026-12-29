@@ -1,0 +1,478 @@
+{
+  "schema": 1,
+  "owner": "atomheart",
+  "features": [
+    {
+      "id": "integer-reduction",
+      "python": "supported",
+      "rust": "limited",
+      "owner": "atomheart",
+      "reason": "Identical rules in shared bounded domain, including parallel dec1/half successors; Python additionally supports arbitrary precision.",
+      "follow_up": "Pair all rule/action/identity changes through the shared fixture and independent Anemone oracle.",
+      "domain": "Integer states 1..=u64::MAX shared; immutable successors and ordered dec1 then half.",
+      "numerical": "Integer-exact; no floating profile.",
+      "evidence": [
+        "specs/integer-reduction-v1.md",
+        "tests/games/integer_reduction/test_bilingual_fixture.py",
+        "rust/tests/conformance.rs"
+      ]
+    },
+    {
+      "id": "nim",
+      "python": "supported",
+      "rust": "limited",
+      "owner": "atomheart",
+      "reason": "Single-pile take-1/2/3 normal-play rules; native state count is u64.",
+      "follow_up": "Pair rule changes and verify both starter roles and full optimal-action sets in Anemone.",
+      "domain": "0..=u64::MAX, both starting players; side-to-move belongs to identity.",
+      "numerical": "Integer-exact; divisible-by-four oracle applies to positive positions.",
+      "evidence": [
+        "specs/nim-v1.md",
+        "tests/games/nim/test_bilingual_fixture.py",
+        "rust/tests/conformance.rs"
+      ]
+    },
+    {
+      "id": "morpion-rules",
+      "python": "supported",
+      "rust": "limited",
+      "owner": "atomheart",
+      "reason": "5T and 5D rules and incremental inventories share fixtures and independent slow oracles; native coordinates use i32.",
+      "follow_up": "Pair legality/order/identity changes and both variant refusal paths; do not infer reachability from geometry validity.",
+      "domain": "Native i32 coordinates; standard cross and consistent geometry; complete raw action inventory controls terminality.",
+      "numerical": "Integer geometry; raw and representative action order are distinct explicit profiles.",
+      "evidence": [
+        "specs/morpion-v1.md",
+        "tests/morpion/test_native_morpion.py",
+        "tests/morpion/slow_oracle.py",
+        "rust/tests/morpion_fixtures.rs"
+      ]
+    },
+    {
+      "id": "morpion-symmetry",
+      "python": "supported",
+      "rust": "limited",
+      "owner": "atomheart",
+      "reason": "Rooted D4 maps and numeric representatives agree; native canonical transitions store transformed successors while application evaluation preserves first-discovery physical frames.",
+      "follow_up": "Review native-to-application edge witness transport with Anemone/Chipiron; never reinterpret canonical metadata as physical actions.",
+      "domain": "Eight rooted maps about (-1/2,-1/2), no new invariance assumption; Python legal_actions wrapper sorts representation strings.",
+      "numerical": "Exact geometry/orbit comparison, not equal-score equivalence.",
+      "evidence": [
+        "specs/morpion-v1.md",
+        "tests/morpion/test_action_symmetry.py",
+        "tests/morpion/test_native_morpion.py",
+        "rust/tests/morpion_fixtures.rs"
+      ]
+    },
+    {
+      "id": "game-recovery",
+      "python": "supported",
+      "rust": "limited",
+      "owner": "atomheart",
+      "reason": "Both languages retain independent game codecs; native Integer/Nim/Morpion StateCodec does not import historical Python checkpoints.",
+      "follow_up": "Change codec ID for semantic changes; verify subsequent continuation in Anemone without cross-backend migration.",
+      "domain": "Settled game serialization; application durability is outside Atomheart.",
+      "numerical": "Exact state/key/action reconstruction and malformed-data refusal.",
+      "evidence": [
+        "specs/morpion-v1.md",
+        "tests/morpion/test_checkpoints.py",
+        "rust/src/morpion/codec.rs",
+        "rust/tests/conformance.rs"
+      ]
+    },
+    {
+      "id": "reversible-dynamics",
+      "python": "supported",
+      "rust": "unsupported",
+      "owner": "atomheart",
+      "reason": "Python Integer/Nim/Checkers expose reversible cursors; independent native crate uses immutable transitions.",
+      "follow_up": "Introduce native cursors only when an approved concrete consumer justifies them.",
+      "domain": "No native push/pop guarantee; Morpion immutable behavior remains unchanged.",
+      "numerical": "Exact undo and token validation in supported Python games.",
+      "evidence": [
+        "tests/games/integer_reduction/test_reversible.py",
+        "tests/games/nim/test_reversible.py",
+        "src/atomheart/games/checkers/reversible.py"
+      ]
+    },
+    {
+      "id": "chess",
+      "python": "supported-optional",
+      "rust": "unsupported",
+      "owner": "atomheart",
+      "reason": "Python Chess offers optional python-chess and shakmaty_python_binding boards; that external binding is not this independent native game crate.",
+      "follow_up": "Decide native chess scope separately; require actual optional board execution for any chess parity claim.",
+      "domain": "History/repetition/draw semantics owned by current Python adapter; no native placeholder.",
+      "numerical": "Exact rules/identities within selected backend; no cross-backend numerical claim.",
+      "evidence": [
+        "tests/chess/test_board.py",
+        "tests/chess/test_step.py",
+        "tests/test_package_imports.py"
+      ]
+    },
+    {
+      "id": "checkers",
+      "python": "supported",
+      "rust": "unsupported",
+      "owner": "atomheart",
+      "reason": "Python rules, move generation and reversible board exist; native crate has no Checkers implementation.",
+      "follow_up": "Owner Atomheart records a separate supported-domain decision before native port.",
+      "domain": "Existing Python rules only; no implied native support.",
+      "numerical": "Integer bitboards and exact moves.",
+      "evidence": [
+        "tests/checkers/test_engine.py",
+        "tests/checkers/test_geometry.py",
+        "tests/checkers/test_state_text.py"
+      ]
+    },
+    {
+      "id": "adapters-exports",
+      "python": "supported",
+      "rust": "limited",
+      "owner": "atomheart",
+      "reason": "Python branch generators, logging and lazy optional exports are language-specific; native modules expose independent Game implementations.",
+      "follow_up": "Every new game/export requires a feature/support decision; preserve optional dependency imports.",
+      "domain": "Public package adapters and native modules, not scientific policy.",
+      "numerical": "Ordering preserved by game contract; no logging/numerical parity claim.",
+      "evidence": [
+        "tests/test_package_imports.py",
+        "tests/test_runtime_annotations.py",
+        "rust/src/lib.rs"
+      ]
+    }
+  ],
+  "discovery": {
+    "src/atomheart/__init__.py": {
+      "surface_sha256": "f939d02455cd1eb197ffcd73258dfb3c2c77c30d45527ceaf6bcfb6154b52f60",
+      "features": [
+        "integer-reduction",
+        "nim",
+        "morpion-rules",
+        "morpion-symmetry",
+        "game-recovery",
+        "reversible-dynamics",
+        "chess",
+        "checkers",
+        "adapters-exports"
+      ]
+    },
+    "src/atomheart/games/__init__.py": {
+      "surface_sha256": "2c4534f0821566d08779243040361610684f0077e8a5402e6435cb3aa7b60214",
+      "features": [
+        "adapters-exports"
+      ]
+    },
+    "src/atomheart/games/_branch_key_gen.py": {
+      "surface_sha256": "c1ff3e40dc2e3c02fa716bbf464e803fdecf0210e63a9de46e49939c5b90d047",
+      "features": [
+        "adapters-exports"
+      ]
+    },
+    "src/atomheart/games/checkers/__init__.py": {
+      "surface_sha256": "d215583791aa625181404b308b7dcf5e4da0ce456d996fea0c617461da2ae4d9",
+      "features": [
+        "checkers"
+      ]
+    },
+    "src/atomheart/games/checkers/apply.py": {
+      "surface_sha256": "33b15cf0fd7b5b12f68dc2bd3ada8cb184e9b9d5d4cb65b5fe4379338a6c944b",
+      "features": [
+        "checkers"
+      ]
+    },
+    "src/atomheart/games/checkers/bitboard.py": {
+      "surface_sha256": "3b5387fd1aab6f6c983116847dd21ccd15cf2c7fdd0055d20dda727dc4ea7be6",
+      "features": [
+        "checkers"
+      ]
+    },
+    "src/atomheart/games/checkers/dynamics.py": {
+      "surface_sha256": "324c376a578201c0f71e669176b69e3890ff0682f42950b09edded66ea7c3ae7",
+      "features": [
+        "checkers"
+      ]
+    },
+    "src/atomheart/games/checkers/generation.py": {
+      "surface_sha256": "105ceb372669cd90e207507e8412f824d328e2e64fa46072e8919c187ead7308",
+      "features": [
+        "checkers"
+      ]
+    },
+    "src/atomheart/games/checkers/geometry.py": {
+      "surface_sha256": "b5e4bbc85aa738064d50b09fc6c88677005bef0b44d611ec355fc2b8136ba3b7",
+      "features": [
+        "checkers"
+      ]
+    },
+    "src/atomheart/games/checkers/move.py": {
+      "surface_sha256": "2a88f674b439755547ab2cf3f80fde55a8699c9682f1d79ef3abc7fdde211c47",
+      "features": [
+        "checkers"
+      ]
+    },
+    "src/atomheart/games/checkers/reversible.py": {
+      "surface_sha256": "41934e12705a5ada6a6610f3322e3f0be19a382bfce08de2c9852273c3c0de20",
+      "features": [
+        "checkers",
+        "reversible-dynamics"
+      ]
+    },
+    "src/atomheart/games/checkers/rules.py": {
+      "surface_sha256": "edc58b195acfbd33f309eba235e555680def7227aac574d1c36d59b63edf8c9c",
+      "features": [
+        "checkers"
+      ]
+    },
+    "src/atomheart/games/checkers/state.py": {
+      "surface_sha256": "d60aeea360832ecd2be340d533942733aede2e2b113897ac9802c8ff3b53de9e",
+      "features": [
+        "checkers"
+      ]
+    },
+    "src/atomheart/games/chess/__init__.py": {
+      "surface_sha256": "0bab9952b5de25d50d1f6c9ab2d2ea484a105907322d15e34cd32f57397b9c09",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/board/__init__.py": {
+      "surface_sha256": "8b9bb8af881c3135cc09122fc4d924fe4d5cadf99ea889f2db0c4d5f7781828a",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/board/board_chi.py": {
+      "surface_sha256": "ab24372f196d58b4dfa6d2e203fcb1aee4f365b5bdf5a2bd5e379d80441b5e8d",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/board/board_modification.py": {
+      "surface_sha256": "023152d47d6969c84a3137a47d38de7662dcaaa0313d514c441197fe9d57169e",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/board/board_tools.py": {
+      "surface_sha256": "763a0856a2852db8a75c2d950498f8086f69a999e93358917441014dcc0b0d71",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/board/factory.py": {
+      "surface_sha256": "32b29ac34a771a4260880c6094194cd018ef5e676ae3ffbcdb2139a2a91c400c",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/board/iboard.py": {
+      "surface_sha256": "149883db23c90dda8307f9630b4e3909c5ff9937d8e94fd22e31493f33c4a832",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/board/rusty_board.py": {
+      "surface_sha256": "96fc123e931527f706364a70c00e3a5793fd60b847ab65327b4f07a43639c763",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/board/starting_position.py": {
+      "surface_sha256": "73955ec4b4b3cb7273c893ff05aa6c058e04e7debb63cd985100631f724dd372",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/board/utils.py": {
+      "surface_sha256": "d7ac49311a7ba39185d7b917c4855acede1a47010fb31e30e23be6b6f5bfe9e2",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/dynamics.py": {
+      "surface_sha256": "92afad8368a608f87a604c433b027499e9fdf8a37c683edaeb7708636d2acfe8",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/move/__init__.py": {
+      "surface_sha256": "3bb3ac3efb81896a365b3d04ef7c15f4e85d9edb0e89e036f983d1cb4d2c6ad1",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/move/imove.py": {
+      "surface_sha256": "f6b1f36cabf5f22736cab61a908090ffaf1078e5c947829f0f179a061c13a082",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/move/move_factory.py": {
+      "surface_sha256": "2b59325f36b8a06853782ff4a27553178da4ee5ce1b57d62112d6864c77197a4",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/move/rust_move.py": {
+      "surface_sha256": "6fd7a5ed2f9bdeefdb785e845f8e57590841ad053e18a0ab17c12c37f324d264",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/move/utils.py": {
+      "surface_sha256": "090b89ced8c6f2a7c4d11bf4472c2051d7683c2c824c483ae65679bfb268107f",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/chess/state.py": {
+      "surface_sha256": "89033d3274f747110c985d5ab967ef6af18dc533f6dcaf7a30ad6fba49d355b5",
+      "features": [
+        "chess"
+      ]
+    },
+    "src/atomheart/games/integer_reduction/__init__.py": {
+      "surface_sha256": "0f45960771f1a68cb8297b0edfe30d9bb32a6075d66755e70a5769d2513527e5",
+      "features": [
+        "integer-reduction"
+      ]
+    },
+    "src/atomheart/games/integer_reduction/dynamics.py": {
+      "surface_sha256": "629777c4832b0fa2996b050d34294ff3b147ee06eda742c2769efbfa5b797b0d",
+      "features": [
+        "integer-reduction"
+      ]
+    },
+    "src/atomheart/games/integer_reduction/reversible.py": {
+      "surface_sha256": "a98549e1057f70acdb544cc6fa21ce6c5f657c4baacbb9d2b317e31e511f964d",
+      "features": [
+        "integer-reduction",
+        "reversible-dynamics"
+      ]
+    },
+    "src/atomheart/games/integer_reduction/state.py": {
+      "surface_sha256": "5991f3cd7a7cb0837d69155c87b62b5209a6a5560be6735952a7f9bc09daae8c",
+      "features": [
+        "integer-reduction"
+      ]
+    },
+    "src/atomheart/games/morpion/__init__.py": {
+      "surface_sha256": "5d852454c2dbe1089611b217e04ace38938afb1a30eb2eb0c35f3cc2bf383913",
+      "features": [
+        "morpion-rules",
+        "morpion-symmetry"
+      ]
+    },
+    "src/atomheart/games/morpion/canonical.py": {
+      "surface_sha256": "accfc5a3d95f7492248c5fc6406f432dac82823bf059324b794f822071166da7",
+      "features": [
+        "morpion-symmetry"
+      ]
+    },
+    "src/atomheart/games/morpion/checkpoints.py": {
+      "surface_sha256": "6a90d25cfe60f4b16e3c6173b4d0b93a1fad4d205699ba53b4566cf191a27e09",
+      "features": [
+        "game-recovery"
+      ]
+    },
+    "src/atomheart/games/morpion/dynamics.py": {
+      "surface_sha256": "9633d40a4ad1733f03e25bb0d6a3991e8badfcbaeeb364c9ce4eca35097526dc",
+      "features": [
+        "morpion-rules",
+        "morpion-symmetry"
+      ]
+    },
+    "src/atomheart/games/morpion/state.py": {
+      "surface_sha256": "a5ee2ee06617d09837f04bd13f5dbaad6af6a08dac3c64423f34e910bd90b050",
+      "features": [
+        "morpion-rules",
+        "morpion-symmetry"
+      ]
+    },
+    "src/atomheart/games/nim/__init__.py": {
+      "surface_sha256": "041c5cbb9a58c33ca1f689342c966ec8444d71ed431fdab139bf81774cb03d7d",
+      "features": [
+        "nim"
+      ]
+    },
+    "src/atomheart/games/nim/dynamics.py": {
+      "surface_sha256": "3d04df1d0f91904a639e2701ab4deea3c73f8b0396e418b6649999c54ed0cca5",
+      "features": [
+        "nim"
+      ]
+    },
+    "src/atomheart/games/nim/reversible.py": {
+      "surface_sha256": "bfaf29fd8f99614a33a479d255fac0d4e5126cd819d9a76dac68d376abee6f17",
+      "features": [
+        "nim",
+        "reversible-dynamics"
+      ]
+    },
+    "src/atomheart/games/nim/state.py": {
+      "surface_sha256": "fd5d93153c4505bb831189571cbc4fee1b648c716c08045591482d5ebcfd9ace",
+      "features": [
+        "nim"
+      ]
+    },
+    "src/atomheart/utils/color.py": {
+      "surface_sha256": "c812b84f641976d0fa4c51e2bdd05dc9f109d7cfa5d74b57c4221b250deda794",
+      "features": [
+        "adapters-exports"
+      ]
+    },
+    "src/atomheart/utils/logger.py": {
+      "surface_sha256": "0977bd7be927a62d6a84c600a9fbea7f6dcadd5bd6508077f9497d8f2c873f27",
+      "features": [
+        "adapters-exports"
+      ]
+    },
+    "rust/src/integer_reduction.rs": {
+      "surface_sha256": "5c81e680641ee9e008b863dc6f103e3ddf41716af35647d75743ff9b243dbc95",
+      "features": [
+        "integer-reduction",
+        "game-recovery"
+      ]
+    },
+    "rust/src/lib.rs": {
+      "surface_sha256": "063e578ba104a8e78e0672661bc353015e0856f4b9a586f45b9c90d73bc0def2",
+      "features": [
+        "integer-reduction",
+        "nim",
+        "morpion-rules",
+        "morpion-symmetry",
+        "game-recovery",
+        "reversible-dynamics",
+        "chess",
+        "checkers",
+        "adapters-exports"
+      ]
+    },
+    "rust/src/morpion/codec.rs": {
+      "surface_sha256": "a02a098bce44c8229fee60ce043c678075297e83aa452b052526ad28c0ba9381",
+      "features": [
+        "game-recovery"
+      ]
+    },
+    "rust/src/morpion/geometry.rs": {
+      "surface_sha256": "e7ca8345aa0c3025b09702052bf8ec99e48a577a199112c5847ec5d6eb80f478",
+      "features": [
+        "morpion-rules",
+        "morpion-symmetry"
+      ]
+    },
+    "rust/src/morpion/mod.rs": {
+      "surface_sha256": "06db29bea3353e070472d509fd62e80a65d10c9f792a8c0a2ba8a6dc4977c227",
+      "features": [
+        "morpion-rules",
+        "morpion-symmetry"
+      ]
+    },
+    "rust/src/nim.rs": {
+      "surface_sha256": "91c43a3310f6ec896298d44c2f6878cd7e3e33effb31633a1a3bfe805ae481c6",
+      "features": [
+        "nim",
+        "game-recovery"
+      ]
+    }
+  }
+}

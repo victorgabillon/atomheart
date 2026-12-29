@@ -15,9 +15,10 @@ concern outside the native transition API.
 | Feature | Python | Rust 0.1 |
 |---|---|---|
 | Integer rules, ordered actions, identity, terminality | Supported | Supported in shared domain |
-| Reversible integer dynamics | Supported | Deferred to R2 |
+| Reversible integer dynamics | Supported | Immutable transitions only |
 | Arbitrary precision states | Supported | Unsupported |
-| Nim, Morpion, Chess, Checkers | Existing implementations | Unsupported; no native placeholder implementations |
+| Nim and Morpion | Supported | Supported in their declared shared domains |
+| Chess and Checkers | Supported (Chess optional) | Not implemented in the independent native game crate |
 | Historical checkpoint formats | Existing game-specific capabilities | Unsupported |
 
 For a rule change, review `src/atomheart/games/integer_reduction/`,
@@ -27,3 +28,7 @@ For a rule change, review `src/atomheart/games/integer_reduction/`,
 remain native; Python's broader type and action-name tests remain Python-specific.
 Anemone owns search edge-count/transposition tests, so game rules are not repeated
 in its specification.
+
+The authoritative maintained support inventory is [capabilities.json](capabilities.json).
+See [contributor guidance](../CONTRIBUTING.md) for paired checks and source/dependency
+evidence boundaries.

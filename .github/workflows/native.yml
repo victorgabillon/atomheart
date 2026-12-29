@@ -2,10 +2,10 @@ name: Native Rust
 
 on:
   pull_request:
-    paths: ["rust/**", "specs/**", ".github/workflows/native.yml"]
+    paths-ignore: ["docs/**", "README.md", "LICENSE"]
   push:
     branches: [main]
-    paths: ["rust/**", "specs/**", ".github/workflows/native.yml"]
+    paths-ignore: ["docs/**", "README.md", "LICENSE"]
 
 permissions:
   contents: read
