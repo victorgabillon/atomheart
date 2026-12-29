@@ -57,3 +57,14 @@ Whole-repository Ruff checks in Tox and pre-commit must remain non-mutating.
 Use `increase-if-necessary` for pip proposals: exact tool pins remain eligible
 for updates, while an already compatible runtime range keeps its supported
 minimum. Raising a minimum requires an identified consumer or compatibility need.
+
+## Bilingual capability maintenance
+
+For a Python or Rust behavior/API change, follow [CONTRIBUTING.md](CONTRIBUTING.md)
+and the owned [capability inventory](specs/capabilities.json). Run the affected
+shared fixture in both languages; preserve independent oracles. A new public
+contract, enum case, game or export requires an explicit support decision, domain,
+numerical limits and evidence. Do not repair parity by changing scientific meaning.
+Record the first differing input/decision/state, even when final scores agree.
+Keep optional dependencies optional and candidate, pinned-dependency and installed
+consumer receipts distinct. [Scoped guidance](specs/AGENTS.md) explains the guard.
