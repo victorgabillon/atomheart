@@ -1,162 +1,115 @@
 # Atomheart
 
-Game environments and Valanga adapters for Morpion Solitaire, chess and small
-reference games: Nim, integer reduction and checkers. Atomheart supplies legal
-actions and state transitions so you can build a player or experiment with search
-without reimplementing the game rules. The base installation supports Morpion;
-chess backends are optional.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/victorgabillon/atomheart/main/docs/_static/brand/Atomheart-horizontal.png" alt="Atomheart — a checkered cow with a heart-shaped tail" width="460">
+</p>
 
-[First legal move](#quick-start) ·
-[Development documentation](https://atomheart.readthedocs.io/en/latest/) ·
-[PyPI](https://pypi.org/project/atomheart/) ·
-[Build and contribute](https://github.com/victorgabillon/atomheart/blob/main/docs/README.md)
+**Game rules, ready to use in Python.** Atomheart tells you which moves you can
+make, applies them, and reports what happened. Build a player or experiment with
+search without reimplementing the rules of Morpion Solitaire, chess or the
+smaller reference games.
+
+[Start playing](https://atomheart.readthedocs.io/en/latest/docs/getting_started.html) ·
+[Documentation](https://atomheart.readthedocs.io/en/latest/) ·
+[API reference](https://atomheart.readthedocs.io/en/latest/docs/api.html)
 
 [![PyPI](https://img.shields.io/pypi/v/atomheart)](https://pypi.org/project/atomheart/)
 [![CI](https://github.com/victorgabillon/atomheart/actions/workflows/ci.yaml/badge.svg?branch=main)](https://github.com/victorgabillon/atomheart/actions/workflows/ci.yaml?query=branch%3Amain)
-[![Documentation: latest](https://img.shields.io/badge/docs-latest-blue)](https://atomheart.readthedocs.io/en/latest/)
-[![Python compatibility](https://img.shields.io/badge/Python-3.14%2B-blue)](https://pypi.org/project/atomheart/)
+[![Documentation: latest](https://img.shields.io/badge/docs-latest-155340)](https://atomheart.readthedocs.io/en/latest/)
+[![Python compatibility](https://img.shields.io/badge/Python-3.14%2B-155340)](https://pypi.org/project/atomheart/)
 
 ## Installation
 
-Requires **Python 3.14+** and **Valanga 0.3.0**. Install and import `atomheart`.
+Requires **Python 3.14+**. Install `atomheart`; import `atomheart`.
+Valanga 0.3.0 is a required dependency. Chess backends are optional.
 
 ```bash
-python -m pip install atomheart
+python -m pip install "atomheart==0.3.2"
 ```
 
 ## Quick Start
 
-Create a Morpion 5T position with the base installation.
+Five stones. Two players take turns removing **one, two or three** stones.
+Whoever takes the last stone wins. Here, White takes two:
 
 ```python
-from atomheart.games.morpion import MorpionDynamics, Variant, initial_state
+from valanga import Color
+from atomheart.games.nim import NimDynamics, NimState
 
-dynamics = MorpionDynamics()
-position = initial_state(Variant.TOUCHING_5T)
-actions = dynamics.legal_actions(position).get_all()
-transition = dynamics.step(position, actions[0])
-assert position.moves == 0
-assert transition.next_state.moves == 1
+game = NimDynamics()
+before = NimState(stones=5, turn=Color.WHITE)
+after = game.step(before, 2).next_state
+print(before.pprint(), "->", after.pprint())
 ```
 
-`legal_actions` returns one representative per rooted symmetry orbit;
-`all_legal_actions` returns the full raw action set. Use `step` for transition
-metadata, including terminality, and `next_state` for a validated successor
-without enumerating its successors.
+```text
+W:5 -> B:3
+```
+
+Three stones remain, and Black moves next. The original position is unchanged.
+Atomheart checks whether a move is legal; your program chooses the move.
+[Run a complete game and inspect the winner](https://atomheart.readthedocs.io/en/latest/docs/getting_started.html).
+
+## Games and integration
+
+| Game | What you can do |
+| --- | --- |
+| **Morpion Solitaire** | Add dots and five-point lines; use 5T or 5D rules, symmetry-aware moves and checkpoint replay. |
+| **Chess** | Generate and play moves, read FEN, and track board modifications with optional Python or Rust-backed boards. |
+| **Nim** | Explore a two-player, single-pile game with one-to-three-stone moves. |
+| **Integer reduction** | Explore a single-player game: subtract one, or halve an even number, until you reach one. |
+| **Checkers** | Use the implemented 8×8 rules, mandatory captures, multi-jumps and kings. |
+
+[Choose a game and backend](https://atomheart.readthedocs.io/en/latest/docs/games.html),
+or [draw your first Morpion line](https://atomheart.readthedocs.io/en/latest/docs/morpion.html).
 
 ### Optional chess backends
-
-Choose a chess extra only if you need that backend:
 
 ```bash
 python -m pip install 'atomheart[chess]'       # Python backend
 python -m pip install 'atomheart[chess-rust]'  # Rust backend
-# 'atomheart[all]' also installs both optional backends.
 ```
 
-The Rust binding may require a native source build on Python 3.14. Check wheels
-for your platform first; the recorded Linux source-build acceptance is not a
-cross-platform wheel guarantee.
-
-With the `chess` extra, play an opening move using the Python backend.
-
-```python
-from atomheart.games.chess.board import create_board
-
-board = create_board()
-board.play_move_key(board.get_move_key_from_uci("e2e4"))
-```
-
-For the Rust backend, install the `chess-rust` extra and pass
-`use_rust_boards=True` to `create_board`.
-
-## Games and integration
-
-Morpion supports both touching (5T) and disjoint (5D) variants, including rooted
-symmetry handling and checkpoint replay. Chess provides move generation, FEN,
-board modification tracking and Python/Rust backends. Nim, integer reduction and
-checkers provide smaller reference environments; their implemented rules define
-the supported variants.
+`atomheart[all]` includes both. The Rust chess binding may require a native source
+build on Python 3.14; check wheel availability for your platform.
+[Chess setup and a complete example](https://atomheart.readthedocs.io/en/latest/docs/games.html#chess).
 
 ## Related projects
 
-[Valanga](https://github.com/victorgabillon/valanga) defines game protocols.
-[Anemone](https://github.com/victorgabillon/anemone) implements tree search.
-[Chipiron](https://github.com/victorgabillon/chipiron) combines game environments,
-search and learning. See [agent guidance](https://github.com/victorgabillon/atomheart/blob/main/AGENTS.md) for the tests that
-protect the game rules and checkpoint formats.
+[Valanga](https://github.com/victorgabillon/valanga) defines the game interfaces.
+[Anemone](https://github.com/victorgabillon/anemone) uses them to search for moves.
+[Chipiron](https://github.com/victorgabillon/chipiron) brings game environments,
+search and learning together. Atomheart supplies the rules and remains usable
+on its own.
 
 ## Release notes
 
-See [GitHub Releases](https://github.com/victorgabillon/atomheart/releases) for
-published versions. The following notes retain the 0.3.x compatibility context.
+The examples above use APIs available in **0.3.2**.
+[Latest documentation](https://atomheart.readthedocs.io/en/latest/) follows `main`;
+[released source](https://github.com/victorgabillon/atomheart/tree/v0.3.2) is retained
+at its versioned tag. A hosted `stable` guide is not currently available.
+Development changes are identified in the relevant guides.
 
-### Release 0.3.2
+<a id="release-032"></a>
+<a id="release-031"></a>
+<a id="release-030"></a>
 
-Morpion checkpoint replay now shares move legality and successor construction
-with search, avoiding intermediate terminality calculations during replay.
-Full search transitions, final terminality checks, canonical checkpoint bytes
-and reconstructed states are preserved for both 5T and 5D.
-
-The Python chess board also passes `promoted` by keyword, preserving compatibility
-with both `chess==1.11.2` and `chess==2.0.0`.
-
-See [PR #8](https://github.com/victorgabillon/atomheart/pull/8) for regression
-coverage and the paired export/recalculation measurements. Those measurements
-do not establish a complete-activation or whole-run speedup.
-
-### Release 0.3.1
-
-Morpion candidate occupancy now stops after the second missing point. Ordered
-legal actions, symmetry orbits, terminality, successors, and the Valanga 0.3.0
-dependency remain unchanged.
-
-### Release 0.3.0
-
-This release requires Python 3.14 and the published `valanga==0.3.0`. It preserves
-the validated Morpion rules, canonical identities, checkpoints, and core game
-behavior, with precise generic state and undo-token contracts. The base package
-remains installable without either optional chess backend.
-
+[Retained 0.3.x release notes](https://atomheart.readthedocs.io/en/latest/docs/releases.html)
+cover Morpion replay, action generation and compatibility.
+[GitHub Releases](https://github.com/victorgabillon/atomheart/releases) lists published versions.
 
 ## Python 3.14 development
 
-Use a compatible existing Python 3.14 development environment where possible.
-The [Tox configuration](https://github.com/victorgabillon/atomheart/blob/main/pyproject.toml) defines the same four environments used
-by [CI](https://github.com/victorgabillon/atomheart/blob/main/.github/workflows/ci.yaml):
-
-```bash
-tox -e py314     # tests, including both optional chess backends
-tox -e lint      # Ruff and Pylint
-tox -e typecheck # mypy and Pyright
-tox -e build    # wheel and source distribution
-```
-
-Tox may install dependencies and build the package. Inspect the declared extras
-and local wheel availability before creating environments or invoking the chess
-suite; the native Rust backend is required for that suite.
-
-Core annotations use Python 3.14 deferred evaluation with runtime imports needed
-by `typing.get_type_hints`. The lazy chess/Rust factories retain string
-annotations so optional native types need not be imported. For these factories,
-`annotationlib.get_annotations(..., format=annotationlib.Format.STRING)` can
-inspect annotations without loading the optional backend.
-
-The acting-role state classes retain their type-checking-only protocol bases to
-preserve slotted dataclass layout. Morpion rules, canonical move identities,
-checkpoint payloads and stable hashing are unchanged.
-
-Tests, lint and type checking use the published Valanga version specified in
-[pyproject.toml](https://github.com/victorgabillon/atomheart/blob/main/pyproject.toml). The complete chess suite exercises the
-compiled binding. Check wheel availability for the selected Python version,
-platform and binding release before planning a source build.
+The [development and documentation guide](https://github.com/victorgabillon/atomheart/blob/main/docs/README.md)
+covers tests, typing, optional backends and strict documentation builds.
+[Agent guidance](https://github.com/victorgabillon/atomheart/blob/main/AGENTS.md)
+identifies the invariants and focused checks. Licensed under
+[GPL-3.0-only](https://github.com/victorgabillon/atomheart/blob/main/LICENSE).
 
 ## Independent native Rust
 
-The `rust/` crate is an unpublished native 0.1.0 implementation requiring Rust
-1.99+, independent of Python and neural libraries. Python packaging is unchanged.
-See [native Rust setup and supported scope](docs/native_rust.md) for sibling-checkout
-build instructions, focused checks and the shared behavioral specification.
-It now includes immutable Morpion 5T/5D, rooted symmetry witnesses and incremental
-legal actions alongside integer reduction and Nim. See the
-[Morpion contract and independent conformance counts](specs/morpion-v1.md).
+The independent native crate implements integer reduction, Nim and Morpion
+5T/5D. It is **unpublished**, requires Rust 1.99+, and is separate from the
+optional Rust chess binding. It is not installed by `pip install atomheart`.
+See the [native guide](https://atomheart.readthedocs.io/en/latest/docs/native_rust.html)
+and [Morpion contract](https://atomheart.readthedocs.io/en/latest/specs/morpion-v1.html).
