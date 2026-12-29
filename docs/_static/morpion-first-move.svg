@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" role="img" aria-labelledby="title desc">
+<title id="title">One legal Morpion 5T move</title>
+<desc id="desc">The 36-dot Greek cross, plus a new dot at (-6, -2). A horizontal line joins (-6, -2) to (-2, -2). A ring distinguishes the new dot.</desc>
+<rect width="360" height="330" rx="12" fill="#FAF5E9"/>
+<path d="M48 25V295" stroke="#D8E0D7"/>
+<path d="M75 25V295" stroke="#D8E0D7"/>
+<path d="M102 25V295" stroke="#D8E0D7"/>
+<path d="M129 25V295" stroke="#D8E0D7"/>
+<path d="M156 25V295" stroke="#D8E0D7"/>
+<path d="M183 25V295" stroke="#D8E0D7"/>
+<path d="M210 25V295" stroke="#D8E0D7"/>
+<path d="M237 25V295" stroke="#D8E0D7"/>
+<path d="M264 25V295" stroke="#D8E0D7"/>
+<path d="M291 25V295" stroke="#D8E0D7"/>
+<path d="M318 25V295" stroke="#D8E0D7"/>
+<path d="M35 281H330" stroke="#D8E0D7"/>
+<path d="M35 254H330" stroke="#D8E0D7"/>
+<path d="M35 227H330" stroke="#D8E0D7"/>
+<path d="M35 200H330" stroke="#D8E0D7"/>
+<path d="M35 173H330" stroke="#D8E0D7"/>
+<path d="M35 146H330" stroke="#D8E0D7"/>
+<path d="M35 119H330" stroke="#D8E0D7"/>
+<path d="M35 92H330" stroke="#D8E0D7"/>
+<path d="M35 65H330" stroke="#D8E0D7"/>
+<path d="M35 38H330" stroke="#D8E0D7"/>
+<path d="M48 200L156 200" stroke="#BF401C" stroke-width="6" stroke-linecap="round"/>
+<circle cx="48" cy="200" r="5" fill="#10332B"/>
+<circle cx="75" cy="200" r="5" fill="#10332B"/>
+<circle cx="75" cy="173" r="5" fill="#10332B"/>
+<circle cx="75" cy="146" r="5" fill="#10332B"/>
+<circle cx="75" cy="119" r="5" fill="#10332B"/>
+<circle cx="102" cy="200" r="5" fill="#10332B"/>
+<circle cx="102" cy="119" r="5" fill="#10332B"/>
+<circle cx="129" cy="200" r="5" fill="#10332B"/>
+<circle cx="129" cy="119" r="5" fill="#10332B"/>
+<circle cx="156" cy="281" r="5" fill="#10332B"/>
+<circle cx="156" cy="254" r="5" fill="#10332B"/>
+<circle cx="156" cy="227" r="5" fill="#10332B"/>
+<circle cx="156" cy="200" r="5" fill="#10332B"/>
+<circle cx="156" cy="119" r="5" fill="#10332B"/>
+<circle cx="156" cy="92" r="5" fill="#10332B"/>
+<circle cx="156" cy="65" r="5" fill="#10332B"/>
+<circle cx="156" cy="38" r="5" fill="#10332B"/>
+<circle cx="183" cy="281" r="5" fill="#10332B"/>
+<circle cx="183" cy="38" r="5" fill="#10332B"/>
+<circle cx="210" cy="281" r="5" fill="#10332B"/>
+<circle cx="210" cy="38" r="5" fill="#10332B"/>
+<circle cx="237" cy="281" r="5" fill="#10332B"/>
+<circle cx="237" cy="254" r="5" fill="#10332B"/>
+<circle cx="237" cy="227" r="5" fill="#10332B"/>
+<circle cx="237" cy="200" r="5" fill="#10332B"/>
+<circle cx="237" cy="119" r="5" fill="#10332B"/>
+<circle cx="237" cy="92" r="5" fill="#10332B"/>
+<circle cx="237" cy="65" r="5" fill="#10332B"/>
+<circle cx="237" cy="38" r="5" fill="#10332B"/>
+<circle cx="264" cy="200" r="5" fill="#10332B"/>
+<circle cx="264" cy="119" r="5" fill="#10332B"/>
+<circle cx="291" cy="200" r="5" fill="#10332B"/>
+<circle cx="291" cy="119" r="5" fill="#10332B"/>
+<circle cx="318" cy="200" r="5" fill="#10332B"/>
+<circle cx="318" cy="173" r="5" fill="#10332B"/>
+<circle cx="318" cy="146" r="5" fill="#10332B"/>
+<circle cx="318" cy="119" r="5" fill="#10332B"/>
+<circle cx="48" cy="200" r="10" stroke="#BF401C" stroke-width="3" fill="none"/>
+</svg>
