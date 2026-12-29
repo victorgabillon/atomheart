@@ -86,8 +86,9 @@ on its own.
 
 The examples above use APIs available in **0.3.2**.
 [Latest documentation](https://atomheart.readthedocs.io/en/latest/) follows `main`;
-[stable documentation](https://atomheart.readthedocs.io/en/stable/) follows a
-released tag. Development changes are identified in the relevant guides.
+[released source](https://github.com/victorgabillon/atomheart/tree/v0.3.2) is retained
+at its versioned tag. A hosted `stable` guide is not currently available.
+Development changes are identified in the relevant guides.
 
 <a id="release-032"></a>
 <a id="release-031"></a>

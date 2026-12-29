@@ -83,10 +83,12 @@ the :doc:`API reference <docs/api>`.
 About this version
 ------------------
 
-The Python examples use APIs available in **0.3.2**. ``latest`` follows ``main``;
-`stable <https://atomheart.readthedocs.io/en/stable/>`_ follows a released tag.
-Development-only features, including the independent native Rust crate, are
-identified in their guides. See the :doc:`release notes <docs/releases>`.
+The Python examples use APIs available in **0.3.2**. ``latest`` follows ``main``.
+For release-specific material, use the
+`versioned source <https://github.com/victorgabillon/atomheart/tree/v0.3.2>`_;
+a hosted ``stable`` guide is not currently available. Development-only features,
+including the independent native Rust crate, are identified in their guides.
+See the :doc:`release notes <docs/releases>`.
 
 `GitHub <https://github.com/victorgabillon/atomheart>`_ ·
 `PyPI <https://pypi.org/project/atomheart/>`_ ·
