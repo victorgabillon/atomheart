@@ -32,3 +32,6 @@ body[data-theme="dark"] .move-arrow { color: #FF936F; }
 @media (prefers-color-scheme: dark) {
   body:not([data-theme="light"]) .move-arrow { color: #FF936F; }
 }
+
+/* Keep large reading surfaces neutral; brand colors remain on accents. */
+body .highlight { background: var(--color-background-secondary) !important; }
